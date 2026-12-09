@@ -1,0 +1,29 @@
+{
+  "name": "flarewatch",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Flarewatch — Full-stack Incident Management & On-Call Platform",
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean",
+    "db:generate": "pnpm --filter @flarewatch/db db:generate",
+    "db:migrate": "pnpm --filter @flarewatch/db db:migrate",
+    "db:seed": "pnpm --filter @flarewatch/db db:seed",
+    "db:studio": "pnpm --filter @flarewatch/db db:studio",
+    "infra:up": "docker compose -f docker-compose.dev.yml up -d",
+    "infra:down": "docker compose -f docker-compose.dev.yml down"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14",
+    "typescript": "5.9.3"
+  }
+}
