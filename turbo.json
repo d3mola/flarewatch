@@ -17,7 +17,9 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$"]
+      "inputs": ["$TURBO_DEFAULT$"],
+      "env": ["DATABASE_URL", "REDIS_URL"],
+      "cache": false
     },
     "dev": {
       "cache": false,
