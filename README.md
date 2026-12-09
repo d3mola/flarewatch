@@ -97,6 +97,17 @@ WEB_ORIGIN=http://localhost:8280 \
 docker compose -f docker-compose.yml up --build -d --wait
 ```
 
+To enable the **Sign in as Alex Rivera** demo button and load sample services and
+incidents, seed the running Docker database:
+
+```bash
+docker compose -f docker-compose.yml run --rm migrate pnpm db:seed
+```
+
+Use the same `COMPOSE_PROJECT_NAME` and database settings as your deployment when
+running this command. Migrations create the schema; demo accounts are added only
+by the optional seed command.
+
 The one-shot `migrate` service waits for PostgreSQL health, applies pending Drizzle migrations, and exits with code `0`. `api` and `worker` start only after `migrate` completes successfully. Re-running the deployment command applies any new migrations while preserving existing PostgreSQL and Redis volumes (`flarewatch_pg_data`, `flarewatch_redis_data`).
 
 The API container healthcheck probes `/readyz` (checking PostgreSQL and Redis connectivity), while `/healthz` serves as a lightweight liveness probe.
